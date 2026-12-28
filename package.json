@@ -1,12 +1,13 @@
 {
   "name": "skilleton",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Skills skeleton: deterministic AI skill dependency manager",
   "type": "commonjs",
   "private": false,
   "files": [
     "dist/src",
     "dist/bin",
+    "dist/package.json",
     "dist/skilleton.schema.json",
     "README.md",
     "LICENSE",

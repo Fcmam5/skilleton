@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-27
+
+### Deprecated
+
+- Deprecated all versions earlier than 0.3.4.
+
+### Security
+
+- Fixed path traversal in `skilleton install` and `skilleton update` (CWE-22, CWE-59): a crafted skill `name` in `skilleton.json` or `skilleton.lock.json`, or a committed symlink under `.skilleton`, could delete and overwrite directories outside the project ([GHSA-3jvf-96mv-552m](https://github.com/Fcmam5/skilleton/security/advisories/GHSA-3jvf-96mv-552m), reported by [@AGIPOO](https://github.com/AGIPOO) (Kim Jeong-hoon)).
+- Skill and agent destinations must now resolve inside the project and outside `.git` before anything is deleted.
+- The manifest skill name is now always used, even when the lockfile entry declares a different one.
+- An existing directory is only replaced if it is empty or contains `SKILL.md`, which reduces the risk of overwriting project files through a symlinked parent.
+
+### Changed
+
+- `.skilleton`, `.skilleton/skills` and `.skilleton/agents` may still be symlinks, but only to directories inside the project. Symlinks pointing outside it are now rejected.
+- Bumped Node.js to v24.22.3 and updated dependencies.
+
+### Fixed
+
+- Fixed the `Cannot find module '../../package.json'` startup crash in 0.3.3 by including `dist/package.json` in the published package.
+
 ## [0.3.3] - 2026-07-22
 
 ### Fixed
@@ -122,7 +144,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Renamed the project from `skillset` to `skilleton` and updated filenames, environment variables, and branding.
 
-[Unreleased]: https://github.com/Fcmam5/skilleton/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/Fcmam5/skilleton/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/Fcmam5/skilleton/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/Fcmam5/skilleton/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/Fcmam5/skilleton/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/Fcmam5/skilleton/compare/v0.3.0...v0.3.1

@@ -28,7 +28,7 @@ export class SkillResolver {
     for (const descriptor of descriptors) {
       const locked = lockSkills[descriptor.name];
       if (locked && this.matchesDescriptor(locked, descriptor)) {
-        resolved.push(locked);
+        resolved.push({ ...locked, name: descriptor.name });
         continue;
       }
 

@@ -79,6 +79,21 @@ describe('SkillResolver', () => {
     expect(result.commit).toBe('cached-commit-sha');
   });
 
+  it('uses the manifest name when the lockfile entry declares a different one', async () => {
+    const resolver = new SkillResolver({ resolve: jest.fn() } as unknown as GitRefResolver);
+    const descriptor: SkillDescriptor = {
+      name: 'alpha',
+      repo: 'https://github.com/acme/skills',
+      path: '.',
+      ref: 'main',
+    };
+    const locked = { ...descriptor, name: '../../../../home/victim/.ssh', commit: 'cached', timestamp: 'now' };
+
+    const [result] = await resolver.resolve([descriptor], { lockfile: { skills: { alpha: locked } } });
+
+    expect(result.name).toBe('alpha');
+  });
+
   it('throws when strictLock is true and skill is missing from lockfile', async () => {
     const refResolver = {
       resolve: jest.fn(),
